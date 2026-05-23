@@ -1,0 +1,177 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bgSlate: #0F172A;
+  --color-cardSlate: #1E293B;
+  
+  --font-orbitron: "Orbitron", sans-serif;
+  --font-inter: "Inter", sans-serif;
+
+  --animate-pulse-glow: pulseGlow 2s infinite;
+  --animate-neon-border: neonBorder 4s linear infinite;
+  --animate-fade-in: fadeIn 0.2s ease-out;
+  --animate-slide-in: slideIn 0.3s ease-out;
+
+  @keyframes pulseGlow {
+    0%, 100% { opacity: 0.6; filter: drop-shadow(0 0 5px rgba(139, 92, 246, 0.4)); }
+    50% { opacity: 1; filter: drop-shadow(0 0 20px rgba(139, 92, 246, 0.8)); }
+  }
+  @keyframes neonBorder {
+    0%, 100% { border-color: rgba(139, 92, 246, 0.4); }
+    33% { border-color: rgba(6, 182, 212, 0.4); }
+    66% { border-color: rgba(16, 185, 129, 0.4); }
+  }
+  @keyframes fadeIn {
+    0% { opacity: 0; }
+    100% { opacity: 1; }
+  }
+  @keyframes slideIn {
+    0% { transform: translateY(12px); opacity: 0; }
+    100% { transform: translateY(0); opacity: 1; }
+  }
+}
+
+/* Custom Scrollbar styled for the Cyber Guild Theme */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #0F172A;
+}
+::-webkit-scrollbar-thumb {
+  background: #334155;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #8B5CF6;
+}
+
+/* Base styling overrides */
+body {
+  background-color: #0F172A;
+  color: #cbd5e1;
+  font-family: "Inter", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, h4, h5, h6 {
+  font-family: "Orbitron", sans-serif;
+  color: #f8fafc;
+  letter-spacing: 0.05em;
+}
+
+/* Custom Base Utilities with Modern CSS Nesting */
+@utility cyber-panel {
+  background-color: #1E293B;
+  border-width: 1px;
+  border-color: rgba(51, 65, 85, 0.6);
+  border-radius: 0.75rem;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  position: relative;
+  overflow: hidden;
+  transition-property: all;
+  transition-duration: 300ms;
+}
+
+@utility cyber-glow-violet {
+  box-shadow: 0 0 15px rgba(139, 92, 246, 0.15);
+  border-color: rgba(139, 92, 246, 0.3);
+}
+
+@utility cyber-glow-cyan {
+  box-shadow: 0 0 15px rgba(6, 182, 212, 0.15);
+  border-color: rgba(6, 182, 212, 0.3);
+}
+
+@utility cyber-button-violet {
+  background-color: #7c3aed;
+  color: #ffffff;
+  font-family: "Orbitron", sans-serif;
+  letter-spacing: 0.05em;
+  font-size: 0.875rem;
+  padding-left: 1rem;
+  padding-right: 1rem;
+  padding-top: 0.625rem;
+  padding-bottom: 0.625rem;
+  border-radius: 0.5rem;
+  font-weight: 700;
+  border-width: 1px;
+  border-color: rgba(167, 139, 250, 0.3);
+  box-shadow: 0 0 15px rgba(139, 92, 246, 0.3);
+  transition-property: all;
+  transition-duration: 200ms;
+
+  &:hover {
+    background-color: #8b5cf6;
+  }
+  
+  &:active {
+    transform: scale(0.95);
+  }
+  
+  &:disabled {
+    opacity: 0.5;
+    pointer-events: none;
+  }
+}
+
+@utility cyber-button-cyan {
+  background-color: #0891b2;
+  color: #0f172a;
+  font-family: "Orbitron", sans-serif;
+  letter-spacing: 0.05em;
+  font-size: 0.875rem;
+  padding-left: 1rem;
+  padding-right: 1rem;
+  padding-top: 0.625rem;
+  padding-bottom: 0.625rem;
+  border-radius: 0.5rem;
+  font-weight: 700;
+  border-width: 1px;
+  border-color: rgba(103, 232, 249, 0.4);
+  box-shadow: 0 0 15px rgba(6, 182, 212, 0.3);
+  transition-property: all;
+  transition-duration: 200ms;
+
+  &:hover {
+    background-color: #06b6d4;
+  }
+  
+  &:active {
+    transform: scale(0.95);
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    pointer-events: none;
+  }
+}
+
+@utility cyber-button-ghost {
+  background-color: rgba(30, 41, 59, 0.8);
+  color: #cbd5e1;
+  font-family: "Orbitron", sans-serif;
+  font-size: 0.75rem;
+  padding-left: 0.75rem;
+  padding-right: 0.75rem;
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+  border-radius: 0.5rem;
+  border-width: 1px;
+  border-color: #334155;
+  transition-property: all;
+  transition-duration: 200ms;
+
+  &:hover {
+    background-color: rgba(51, 65, 85, 0.8);
+    color: #f8fafc;
+    border-color: #64748b;
+  }
+}
+
+/* Neon glow bar component */
+.cyber-bar {
+  background: linear-gradient(90deg, #8B5CF6 0%, #06B6D4 50%, #10B981 100%);
+  height: 3px;
+  width: 100%;
+}
